@@ -1,0 +1,32 @@
+\begingroup
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{9}{12}\selectfont,text=black,
+ stage/.style={draw=black,inner sep=4pt,minimum height=1.25cm,align=center,line width=.5pt},
+ arrow/.style={-{Stealth[length=1.8mm]},draw=black,line width=.65pt},
+ aboveText/.style={font=\heiti\fontsize{9.5}{12}\selectfont,anchor=west},
+ lbl/.style={font=\sffamily\fontsize{8.5}{10.5}\selectfont,fill=white,inner sep=2pt}]
+\node[aboveText] at (0,3.52) {每 5 分钟检查电量并派单};
+\node[aboveText,text=black] at (5.55,3.52) {每 30 分钟选择空车去向};
+\node[aboveText] at (12.15,3.52) {执行本轮指令};
+\node[stage,minimum width=3.92cm] (assign) at (2.02,2.48)
+    {{\heiti 安全回充检查}\\主动回充检查（PC）\\为当前订单派单};
+\node[stage,minimum width=3.92cm] (prior) at (2.02,.67)
+    {{\heiti 各仓需求与行程}\\预计需求量、预计单均运费\\调配耗时、调配费用};
+\node[stage,draw=black,fill=white,minimum width=4.97cm,minimum height=1.56cm] (plan) at (8.10,.83)
+    {{\heiti\color{black} 预计需求匹配（EDM）}\\核对取货时限和配送电量要求\\逐车选仓，设置分组承接量上限};
+\draw[black,line width=1.15pt] (plan.north west)--(plan.north east);
+\node[stage,minimum width=4.08cm] (serve) at (14.22,2.48)
+    {{\heiti 已接单车辆}\\到指定仓库取货\\完成配送后更新状态};
+\node[stage,minimum width=4.08cm] (move) at (14.22,.67)
+    {{\heiti 剩余空车}\\按选仓结果调配\\原地等待或驶往仓库};
+\draw[arrow] (assign.east)--node[lbl,above,pos=.72]{配送指令}(serve.west);
+\draw[arrow] (4.76,2.48) |- (5.13,1.31) -- (5.62,1.31);
+\fill[black] (4.76,2.48) circle (1.4pt);
+\node[lbl,anchor=west] at (4.93,1.99) {派单后剩余空车};
+\draw[arrow] (prior.east)--(plan.west |- prior.east);
+\draw[arrow] (plan.east |- move.west)--(move.west);
+\draw[draw=black,dashed,line width=.6pt] (serve.east)--(16.55,2.48)--(16.55,-.36);
+\draw[draw=black,dashed,line width=.6pt] (move.east)--(16.55,.67);
+\draw[arrow,draw=black,dashed] (16.55,-.36)--(-.22,-.36)|-(assign.west);
+\node[lbl] at (8.25,-.36) {推进 5 分钟，更新订单、车辆位置、电量与可用时刻};
+\end{tikzpicture}
+\endgroup

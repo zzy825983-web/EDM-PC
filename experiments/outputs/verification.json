@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "section_count": 6,
+  "terminology_checked": true,
+  "strategy_days": 3680,
+  "base_and_sensitivity": 1600,
+  "module_records": 2080,
+  "group_lp_checks": 171,
+  "original_input_hashes": 10,
+  "main_solves": 89743,
+  "audited_statistics": 6468,
+  "auto_table_numbers": 317,
+  "vehicle_checks": 15,
+  "pages": 11,
+  "figures": 5,
+  "tables": 8,
+  "equations": 10,
+  "references": 22,
+  "pdf_sha256": "f870b6ac36810ff648130bcc0dce2fc7ec0d85f4fc70f822cd6894acd8220b59"
+}

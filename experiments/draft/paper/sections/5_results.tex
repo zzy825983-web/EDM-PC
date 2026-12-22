@@ -1,0 +1,170 @@
+\section{实验结果与分析}
+\label{sec:results}
+
+\subsection{EDM-PC 与基准模型的比较}
+
+表~\ref{tab:ablate}给出相同站点下 EDM-PC 与基准模型在苏州道路和苏州直线场景中的配对差值，表~\ref{tab:overall}汇总四种布局的等权平均结果。各项差值均按前一策略减去后一策略计算。
+
+苏州道路场景中，以 EDM-PC 替代 Baseline 后，平均日利润由 166.19 元增至 201.66 元，增量为 35.47 元，95\% 置信区间为 $[24.98,45.97]$ 元。订单满足率由 67.53\% 提高至 69.14\%，日均调配里程减少 31.96 公里。EDM-PC 平均每天多服务 1.34 单，运费收入增加 34.05 元，行驶成本降低 1.42 元，利润增量主要来自运费收入。
+
+\begin{table*}[!t]
+\centering
+\caption{五种策略的平均日利润及 EDM-PC 相对需求比例规则的增益}
+\label{tab:main}
+\fontsize{9}{11.5}\selectfont
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrcr@{}}
+\toprule
+\multicolumn{2}{c}{实验场景} & \multicolumn{5}{c}{平均日利润（元/天）} & \multicolumn{2}{c}{日利润差（元/天）} & 订单满足率\\
+\cmidrule(lr){1-2}\cmidrule(lr){3-7}\cmidrule(lr){8-9}\cmidrule(l){10-10}
+环境 & 布局 & A & B & C & Baseline & EDM-PC & 差值 & 95\% 置信区间 & EDM-PC（\%）\\
+\midrule
+\rowinput sections/main_rows.tex 
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}\footnotesize
+注：A 为原地等待策略，B 为最近仓规则，C 为需求比例规则，Baseline 为时间折算基准模型。每行使用 20 组配对输入，差值由未取整的逐日结果计算。
+\end{minipage}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\input{../figures/fig_nearest_pairs}
+\caption{EDM-PC 相对最近仓规则的日利润差和订单满足率差。圆点为配对均值，水平线为 95\% 置信区间，竖直实线表示零差值。}
+\label{fig:nearest}
+\end{figure*}
+
+在相同站点上改用直线距离后，平均日利润差为 9.61 元。合成场景中该差值为 7.07 元，95\% 置信区间为 $[1.24,12.89]$ 元。道路绕行同时影响调配耗时、运费、耗电和行驶成本，无法将场景间的收益差异单独归因于其中一项。
+
+\textbf{调配求解耗时。} 在苏州道路场景中，使用第一批模拟订单并行运行 12 个仿真进程。Baseline 与 EDM-PC 单次调配求解耗时的中位数分别为 70.23 和 59.92 毫秒，第 95 百分位分别为 89.68 和 83.49 毫秒。计时包含 CBC 启动时间，不含模型构造和平台通信。
+
+\subsection{与三种简单调配规则的比较}
+
+表~\ref{tab:main}列出五种策略在各布局下的平均日利润。以下分别比较 EDM-PC 与三种简单调配规则的差异。
+
+\textbf{原地等待策略 A。} 在苏州道路场景中，A 平均每天服务 20.79 单，运费收入不足以覆盖固定成本和行驶成本。以 S1 为例，车辆从充电站驶至三座仓库分别需要 20.67、22.08 和 23.11 分钟，均超过 20 分钟的取货时限。
+
+\textbf{需求比例规则 C。} 相对 C，EDM-PC 在合成和苏州道路场景中的平均日利润分别增加 33.99 元和 65.24 元，增幅分别为 11.39\% 和 47.82\%。在苏州道路场景中，EDM-PC 平均每天多服务 2.10 单，调配里程减少 106.81 公里。两种策略采用相同的各仓订单占比。C 仅按车辆缺口分配仓外空车，EDM-PC 还允许仓间调配和主动回充。
+
+\textbf{最近仓规则 B。} 如图~\ref{fig:nearest}所示，苏州道路 S2 中，EDM-PC 相对 B 的平均日利润增加 390.30 元。仓库集中且卸货点均匀分布的 S3 中，日利润差为 4.69 元，95\% 置信区间为 $[-13.96,23.35]$ 元。订单满足率差为 $-0.48$ 个百分点，区间为 $[-1.50,0.54]$ 个百分点。两项指标的置信区间均包含零，尚无法确定 EDM-PC 在 S3 中优于 B。
+
+\subsection{两项改进的独立作用与交互作用}
+
+表~\ref{tab:modules}给出苏州道路四套固定布局下两批模拟订单的消融结果。采用第二批模拟订单时，Baseline 和 EDM-PC 的平均日利润分别为 168.67 元和 214.26 元。EDM-PC 比 Baseline 增加 45.59 元，订单满足率提高 2.07 个百分点，日均调配里程减少 34.94 公里。
+
+\begin{table*}[!t]
+\centering
+\caption{苏州道路场景的模块消融与简化方案对照（元/天）}
+\label{tab:modules}
+\fontsize{9}{11.5}\selectfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrcrc@{}}
+\toprule
+ & &\multicolumn{2}{c}{第一批模拟订单}&\multicolumn{2}{c}{第二批模拟订单}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+检验内容 & 比较方式 & 日利润差 & 95\% 置信区间 & 日利润差 & 95\% 置信区间\\
+\midrule
+\rowinput sections/module_rows.tex
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}\footnotesize
+注：EDM-PC 在基准模型上引入主动回充（PC）和预计需求匹配（EDM）。逐车基准 V 按全仓预计需求量限制承接量。简化方案 PR 取消分组承接量上限，保留单车和全仓上限。F20、F25、F30 保留 EDM，固定回充电量阈值分别为 20\%、25\%、30\%。各策略均执行安全回充规则。
+\end{minipage}
+\end{table*}
+
+\textbf{单独引入各模块的效果。} 相对基准模型，仅引入主动回充（PC）时，平均日利润分别增加 25.29 元和 30.36 元。仅引入预计需求匹配（EDM）时，平均日利润在第一批模拟订单中下降 5.58 元，在第二批模拟订单中增加 5.51 元，差值的置信区间均包含零。
+
+\textbf{主动回充条件下的选仓收益。} 与 Baseline + PC 相比，EDM-PC 的日利润分别增加 10.19 元和 15.23 元。这一差值包括逐车选仓和预计需求匹配两项变化。
+
+\textbf{逐车选仓条件下的预计需求匹配收益。} 未启用主动回充时，Baseline + EDM 相对逐车基准 V 的日利润差分别为 $-6.89$ 元和 4.67 元。启用主动回充后，EDM-PC 相对 V + PC 的日利润差分别为 7.57 元和 13.89 元。后者与前者之差为 14.46 元和 9.21 元，表明主动回充提高了预计需求匹配的收益。该交互作用已包含在总体收益中。
+
+\textbf{取货时限与配送电量要求的影响。} 在第二批模拟订单中，固定逐车选仓、时间折算与主动回充。仅按取货时限筛选时，平均日利润为 202.08 元，加入配送电量要求后增加 12.18 元，区间为 $[6.48,17.89]$ 元。仅按配送电量要求筛选时，平均日利润为 210.32 元，加入取货时限后增加 3.94 元，区间为 $[-0.46,8.34]$ 元。两项比较中，只有前者的置信区间完全高于零。
+
+\subsection{分组承接量上限与主动回充电量阈值}
+
+为检验式~\eqref{eq:group}中分组承接量上限的作用，设置简化方案 PR。该方案仅限制单车和全仓的承接量。单车上限为该车能承接的需求量，全仓上限为至少有一辆候选车能承接的需求总量。固定 PR 的选仓结果，按式~\eqref{eq:group}重新计算可分配量，并用独立线性规划复核超出该上限的记录。
+
+两批共 160 个 PR 策略日。按调配时刻和仓库统计，预计承接量大于零的记录共 8\,354 条，其中 171 条高于可分配量 $10^{-5}$ 单以上，占 2.05\%。例如，苏州道路 S1 的 40 号种子中，PR 在 18:30 将 3 号车和 10 号车分配至 3 号仓，预计承接量为 1.001 单，而两车合计最多可承接 0.613 单。同一需求可能在不同评估窗口中重复出现，故不能将高估量累加为实际损失的订单数。EDM-PC 相对 PR 的两批日利润差的置信区间均包含零，尚无法确定设置分组承接量上限带来的额外利润。
+
+固定回充电量阈值的三种对照策略均保留 EDM，且要求充电结束时刻不晚于最后派单时刻。与 F20 相比，EDM-PC 在两批模拟订单中的平均日利润均较高。与 F25、F30 相比，仅第二批模拟订单的利润差置信区间完全高于零。第一批模拟订单中，F30 触发主动回充 435 次，EDM-PC 触发 213 次，回充次数减少，但利润差尚不明确。
+
+\subsection{取货时限、调配费率与需求估计误差}
+
+合成 S1 的敏感性实验以需求比例规则 C 为共同对照，考察两种使用相同各仓订单占比的策略对参数变化的响应（表~\ref{tab:sensitivity}）。每组只改变一项设定，使用 20 个种子。取货时限和调配费率实验另含 A、B。改变距离衰减尺度 $\lambda$ 时按新概率生成卸货点。改变订单占比估计值时，两种策略使用相同估计值，实际订单和各仓订单占比 $3:2:1$ 不变。
+
+\begin{table}[H]
+\centering
+\caption{合成 S1 的日利润及差值（EDM-PC 减 C，元/天）}
+\label{tab:sensitivity}
+\setlength{\tabcolsep}{2.7pt}
+\begin{adjustbox}{max width=\columnwidth}
+\small
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+变动条件 & C & EDM-PC & 差值 & 95\% 置信区间\\
+\midrule
+\rowinput sections/sensitivity_rows.tex 
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+取货时限为 10 分钟时，EDM-PC 比原地等待策略 A 平均每天多获利 829.23 元。取货时限放宽到 30 分钟后，差值降至 57.02 元。将调配费率提高至原来的 12 倍后，EDM-PC 和 C 平均每天分别亏损 73.21 元和 314.25 元。EDM-PC 虽然比 C 少亏损 241.04 元，但较 A 少获利 84.35 元。
+
+当 $\lambda$ 取 5 公里或 10 公里时，EDM-PC 相对 C 的平均日利润差分别为 33.03 元和 28.24 元。若将各仓订单占比估计为 $1:1:1$，两者相差 $-1.64$ 元，区间包含零。若估计为 $1:2:3$，EDM-PC 平均每天比 C 少获利 102.65 元。对各仓需求的严重误判可能抵消优化调配的收益。
+
+\subsection{续航、期望日订单量与车队规模}
+
+苏州道路场景的参数实验以 Baseline 为对照（表~\ref{tab:robust}）。每次只改变一项参数，基准行与各变动行均使用 40 至 49 号种子，样本量为主实验的一半。每公里耗电量按容量倍率的倒数调整，卸货电量下限、行驶费率和充电时长不变。该设定仅近似反映续航变化。
+
+\begin{table}[H]
+\centering
+\caption{苏州道路日利润及差值（EDM-PC 减 Baseline，元/天）}
+\label{tab:robust}
+\begin{adjustbox}{max width=\columnwidth}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+变动条件 & Baseline & EDM-PC & 差值 & 95\% 置信区间\\\midrule
+\rowinput sections/robust_rows.tex
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+电池容量为标准值的 80\% 时，EDM-PC 相对 Baseline 的平均日利润增量为 122.08 元。容量为标准值的 120\% 时，增量降至 10.37 元。容量下降时，EDM-PC 的绝对利润下降，但相对 Baseline 的增益更大。期望日订单量由 60 单增加至 100 单时，日利润差由 23.74 元增至 62.29 元。车队规模为 8 辆和 12 辆时，日利润差分别为 37.58 元和 34.98 元。
+
+\subsection{主动回充决策与后续接单情况}
+
+以苏州道路 S1、随机种子为 40 的仿真日为例，9 号车直接回站需消耗 11.60 个电量百分点，剩余电量 15.44\% 高于安全回充电量阈值 15\%。表~\ref{tab:vehicle}列出各仓库中配送电量要求最低的线路。
+
+\begin{table}[H]
+\centering
+\caption{16:00 时 9 号车各仓候选线路的配送电量要求}
+\label{tab:vehicle}
+\small
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+比较项目 & 1 号仓 & 2 号仓 & 3 号仓\\\midrule
+到仓耗电（百分点）&17.43&9.56&13.89\\
+配送耗电（百分点）&1.99&5.36&5.17\\
+卸货后保留电量（\%）&15.00&15.00&15.00\\
+配送电量要求（\%）&34.42&29.93&34.06\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+根据式~\eqref{eq:charge}，三条线路的配送电量要求中，2 号仓对应的 29.93\% 最小。因此，9 号车在该位置的最低配送电量为 29.93\%，比剩余电量高 14.48 个百分点（按未取整数据计算）。系统安排该车立即回站充电。如图~\ref{fig:vehicle}所示，车辆行驶 17.39 公里，约在 17:35 充完电。2 号仓约在 18:12 收到一笔运费为 39.72 元的订单，9 号车在 18:25 取货，早于取货截止时刻。
+
+\begin{figure}[H]
+\centering
+\input{../figures/fig_vehicle_trace}
+\caption{9 号车从触发主动回充到再次取货的仿真记录。水平虚线分别表示充电时长和取货时限，时刻取整至分钟。}
+\label{fig:vehicle}
+\end{figure}
+
+在第一批模拟订单中，车辆共主动回充 213 次，其中 142 次回充后再次接单。在第二批模拟订单中，相应次数为 209 次和 136 次。由于其他车辆也可能承接这些订单，回充后的接单量不能直接视为新增订单量。第一批模拟订单中有 71 次主动回充后车辆未再接单，其中 69 次在 19:00 或之后才完成充电，留给车辆再次接单的时间较短。

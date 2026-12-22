@@ -1,0 +1,10 @@
+\noindent\textbf{摘要：}在多仓无人配送中，空车完成配送后可能因剩余电量不足而无法承接后续订单，即使其电量仍高于安全回充阈值。仅按到仓后的剩余服务时间估计单车可接单量，可能高估各仓的预计承接量。本文提出预计需求匹配与主动回充方法（EDM-PC）。派单前，系统根据空车位置计算最低配送电量，即完成至少一条配送线路所需的最小电量。若剩余电量低于该值且能在营业时间内完成充电，则安排车辆回站充电。派单后，系统依据取货时限和配送电量要求，按可接车辆集合对各仓预计需求分组，设置分组承接量上限，并通过混合整数线性规划确定剩余空车的去向。在苏州有向路网的四种固定布局下，采用两批模拟订单开展配对仿真。与按剩余服务时间估计运力的基准模型相比，EDM-PC 在两批模拟订单下的平均日利润分别提高 21.35\% 和 27.03\%。第一批模拟订单中，订单满足率提高 1.61 个百分点，日均调配里程减少 31.96 公里。在均采用逐车选仓和主动回充的条件下，引入预计需求匹配使平均日利润进一步提高 3.90\% 和 6.93\%。
+
+\vspace{0.45em}
+\noindent\textbf{关键词：}无人配送，空车调配，取货时限，主动回充，混合整数线性规划
+
+\vspace{0.7em}
+\noindent\textbf{Abstract}\quad After unloading, a vehicle may lack the energy for another delivery even if its charge exceeds the safety threshold for returning to the station. Time-based estimates alone may therefore overstate capacity. We propose Expected Demand Matching with Proactive Charging (EDM-PC) for multi-depot autonomous delivery. Before dispatch, vehicles unable to serve any route return to charge if they can finish by closing time. After dispatch, EDM-PC groups expected orders by the vehicles that meet both pickup deadlines and energy requirements. A mixed-integer linear program assigns idle vehicles to depots or leaves them in place, capping each group's allocation at its expected demand. In paired simulations on four layouts of Suzhou's directed road network, EDM-PC raised mean daily profit by 21.35\% and 27.03\% over the time-based baseline in two order samples. In the first sample, order fulfillment rose by 1.61 percentage points and daily repositioning distance fell by 31.96 km. With vehicle-level repositioning and proactive charging held fixed, expected demand matching raised mean daily profit by 3.90\% and 6.93\%, respectively.
+
+\vspace{0.4em}
+\noindent\textbf{Keywords}\quad autonomous delivery, empty vehicle repositioning, pickup time limit, proactive charging, mixed-integer linear programming

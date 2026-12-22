@@ -1,0 +1,119 @@
+\documentclass[a4paper,11pt,twocolumn]{ctexart}
+
+% === 页面设置 ===
+\usepackage[top=2.35cm,bottom=2.25cm,left=2cm,right=2cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.035}
+
+% === 字体 ===
+\ctexset{
+    section/format = \zihao{4}\heiti,
+    subsection/format = \zihao{-4}\heiti,
+    subsubsection/format = \zihao{-4}\kaishu,
+}
+
+% === 常用宏包 ===
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+
+\usepackage{caption}
+\captionsetup{labelsep=space,font=small,skip=4pt}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{needspace}
+\graphicspath{{../figures/}{figures/}}
+\allowdisplaybreaks[1]
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% === TikZ（仅用于架构图/流程图）===
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,matrix,backgrounds}
+
+% === 引用格式 ===
+\providecommand{\foo}{}
+\usepackage[sort&compress]{gbt7714}
+\setcitestyle{super}
+
+% === 定理环境 ===
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}{引理}[section]
+
+
+\input{math_commands}
+\makeatletter
+\let\rowinput\@@input
+\makeatother
+\raggedbottom
+\setlength{\columnsep}{0.72cm}
+\setlength{\emergencystretch}{1.3em}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\kaishu 多仓无人配送中的空车调配}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist[enumerate]{itemsep=1pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.72}
+\renewcommand{\dbltopfraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.72}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\usepackage{adjustbox}
+% 保留原稿匿名排版，补全真实作者和单位后可启用署名行。
+\newif\ifshowauthors
+\showauthorsfalse
+\newcommand{\papertitle}{考虑预计需求匹配与主动回充的多仓无人配送空车调配方法}
+\title{\papertitle}
+\author{作者一\quad 作者二}
+\date{}
+\hypersetup{pdftitle={\papertitle},pdfsubject={EDM-PC 会议篇幅删减版},pdfauthor={}}
+\begin{document}
+\thispagestyle{plain}
+\twocolumn[{
+\centering
+{\fontsize{17bp}{22bp}\selectfont\heiti \papertitle\par}
+\vspace{0.35em}
+{\large\bfseries Empty Vehicle Repositioning for Multi-Depot Autonomous Delivery\\
+with Expected Demand Matching and Proactive Charging\par}
+\ifshowauthors
+\vspace{0.45em}
+{\zihao{4}\songti 作者一$^{1}$\quad 作者二$^{2}$\par}
+{\zihao{5}\songti $^{1}$单位一，城市 000000\quad $^{2}$单位二，城市 000000\par}
+\fi
+\vspace{0.8em}
+\begin{minipage}{0.96\textwidth}
+\zihao{5}
+\setstretch{1.06}
+\input{abstract}
+\end{minipage}\par
+\vspace{0.7em}
+}]
+\input{method}
+\input{results}
+\newpage
+% === 参考文献 ===
+% gbt7714 宏包已写入 bibstyle，勿再 \bibliographystyle，以免 aux 出现两条 \bibstyle
+\begingroup
+\setstretch{1.0}
+\fontsize{9.5}{11.0}\selectfont
+\setlength{\bibsep}{0pt}
+\bibliography{references}
+\endgroup
+
+\end{document}

@@ -1,0 +1,109 @@
+\section{引言}
+
+在多仓无人配送中，货物从固定仓库发往分散的客户。无人车一次配送一笔订单，卸货后停留在客户处。系统随订单到达动态安排取送货\cite{pillac_2013_dvrp,berbeglia_2010_dynamic_pdp}。若取货时限为 20 分钟，而车辆从卸货点到仓需要 30 分钟，订单到达后再派车就无法按时取货。提前调车可缩短取货行驶时间，也会产生调配费用并占用服务时间\cite{ghiani_2009_courier}。
+
+判断一辆空车应当去哪里，首先要看它还能否完成配送。苏州道路仿真中，9 号车卸货后剩余电量为 15.44\%，高于 15\% 的安全回充电量阈值。从该位置出发，即使选择耗电最少的配送线路也需要 29.93\% 的电量。此时继续等单只会延长车辆闲置时间。
+
+对仍能配送的车辆，还要判断增派一辆车能多接多少单。若两辆车各有时间完成一笔配送，但电量只够送短途，而某仓预计仅有一笔短途订单，增派第二辆车就无法增加该仓的预计承接量。
+
+为此，本文提出预计需求匹配与主动回充方法（EDM-PC）。派单前，主动回充（Proactive Charging，PC）识别无法完成任何配送的空车。派单后，预计需求匹配（Expected Demand Matching，EDM）按可接车辆集合对需求分组，防止重复计入预计收益。本文以配对仿真检验两个模块的收益。
+
+\begin{figure*}[!t]
+\centering
+\input{../figures/fig_dispatch_framework}
+\caption{EDM-PC 的回充、派单与空车调配流程}
+\label{fig:flow}
+\end{figure*}
+
+\section{相关研究}
+
+动态配送通常随订单到达滚动更新车辆任务\cite{jia_2009_rolling_pdp}。预测需求可用于提前安排空车位置\cite{alonso_mora_2017_predictive}。Wallar 等\cite{wallar_2018_rebalancing}根据车辆到达目标区域后的剩余服务时间估计运力，并允许车辆在调配途中改派接客。本文据此构建时间折算基准模型（Baseline），规定调配途中不能接单。
+
+电动车辆能否承接任务还取决于剩余电量和充电站位置\cite{schneider_2014_evrp}。Jamshidi 等\cite{jamshidi_charge}要求车辆完成调配后仍能承担一次平均载客行程。Tan 等\cite{tan_energy}区分不同耗电等级的出行需求，指导共享电动微出行车辆的调配与充电。Yu 等\cite{yu_hybrid}利用时间和电量均可行的行程衔接协调派单、调配与充电。
+
+未来订单尚未确定时，按平均行程筛车可能排除仍能送短途的车辆，仅按时间估计运力又可能重复计算多车共享的需求。
+
+\section{空车调配模型}
+
+\subsection{共同派单规则}
+
+如图~\ref{fig:flow} 所示，系统每隔 $\Delta$ 分钟检查回充条件并派单，每隔 30 分钟在派单后调配剩余空车。配送、调配及回充中的车辆暂不接单。最后派单时刻 $t_{\rm end}$ 不再发起调配，已接订单允许在营业结束后完成。
+
+设 $d_{ij}$、$\tau_{ij}$ 为从位置 $i$ 到 $j$ 的行驶距离和时间，$c$ 为充电站。车辆 $v$ 的当前位置为 $i=i(v)$，剩余电量为 $b_v$，每公里耗电 $e$ 个百分点，卸货电量下限为 $b_{\min}$。各策略均要求 $b_v<\max\{b_{\min},e d_{ic}\}$ 的空车回站充电。
+
+订单 $o$ 于 $a_o$ 到达，从仓库 $j$ 发往卸货点 $u$，取货时限为 $P$。在时刻 $t$ 派车须同时满足
+\begin{equation}
+\begin{aligned}
+t+\tau_{ij}&\le a_o+P,\\
+b_v-e(d_{ij}+d_{ju})&\ge \rho_u,\\
+\rho_u&=\max\{b_{\min},e d_{uc}\}.
+\end{aligned}
+\label{eq:feas}
+\end{equation}
+其中 $\rho_u$ 同时保证卸货电量达到下限且车辆能直接回站。对可行的车单组合，按下式评分：
+\begin{equation}
+g_{vo}=r(d_{ju})-c_e d_{ij}-c_w\tau_{ij}.
+\label{eq:score}
+\end{equation}
+$r$ 为运费函数，$c_e$ 为行驶费率，$c_w$ 为新增等待惩罚系数。每车每轮至多接一单，每单至多分给一辆车。系统选择总评分最高的可行匹配，未派订单可等至取货截止时刻。等待惩罚仅用于派单。
+
+\subsection{基准模型与时间折算}
+
+设评估时长为 $H$，平均服务周期 $\bar T$ 为平均装卸时长之和加两倍平均载货行驶时间，第二段行程近似表示卸货后去下一仓的时间。平均载货行驶时间对所有仓库与卸货点组合等权计算。从 $i$ 调往 $j$ 的单车可接单量为
+\begin{equation}
+\kappa_{ij}=\frac{\max\{0,H-\tau_{ij}\}}{\bar T}.
+\label{eq:capacity}
+\end{equation}
+
+从 $t+\Delta$ 起估计未来 $H$ 分钟各仓需求 $Q_j$，营业时间外按零计算。按各卸货点的条件概率加权得到仓库 $j$ 的预计单均运费 $\bar r_j$。令 $x_{ij}$ 为位置 $i$ 调往 $j$ 的车辆数，$x_{ii}$ 表示原地等待。每处空车均须分配到原地或 $H$ 内可达的仓库，车辆数为非负整数。给定去向后，Baseline 按下式确定各仓预计承接量：
+\begin{equation}
+z_j=\min\left\{Q_j,\sum_i\kappa_{ij}x_{ij}\right\}.
+\label{eq:base}
+\end{equation}
+Baseline 最大化 $\sum_j\bar r_jz_j-c_r\sum_{i,j}d_{ij}x_{ij}$，其中 $c_r$ 为调配费率。求解时将式~\eqref{eq:base} 的两项分别作为 $z_j$ 的上界。Baseline 先按地点分车，再分配到具体车辆，取消到仓后电量不足以直接回站的调配指令。
+
+\subsection{派单前的主动回充（PC）}
+
+设 $p_{ju}$ 为从仓库 $j$ 发往卸货点 $u$ 的订单概率。将式~\eqref{eq:feas} 中的电量条件写成对出发电量的要求，再对所有可能线路取最小值，得到位置 $i$ 的最低配送电量
+\begin{equation}
+\theta_i=\min_{(j,u):\,p_{ju}>0}
+ \{e(d_{ij}+d_{ju})+\rho_u\}.
+\label{eq:charge}
+\end{equation}
+对通过安全回充检查的空车，若 $b_v<\theta_i$ 且 $t+\tau_{ic}+T_c\le t_{\rm end}$，则安排回站充电，$T_c$ 为充电时长。低于该阈值意味着更换取货仓也无法完成配送。暂时无单或仅赶不上一笔订单均不会单独触发主动回充。
+
+\subsection{派单后的预计需求匹配（EDM）}
+
+对派单后剩余的空车集合 $\mathcal V$，逐车构造候选仓集合 $\mathcal W_v$。候选仓 $j$ 须满足 $\tau_{ij}\le H$ 且 $b_v-e d_{ij}\ge e d_{jc}$。由于本轮派单已结束，车 $v$ 调往 $j$ 后最早可再次参加派单的时刻为
+\begin{equation}
+t_{vj}=t+\Delta\max\{1,\lceil\tau_{ij}/\Delta\rceil\}.
+\label{eq:ready}
+\end{equation}
+例如，10:30 调车、10:42 到仓的车辆，最早在 10:45 参加派单。对起点为 $a$ 的时段内从仓库 $j$ 发往卸货点 $u$ 的预计需求，按下式筛选可接车辆：
+\begin{equation}
+\begin{aligned}
+t_{vj}&\le\min\{a+P,t_{\rm end}\},\\
+b_v&\ge e(d_{ij}+d_{ju})+\rho_u.
+\end{aligned}
+\label{eq:possible}
+\end{equation}
+
+将各仓每 5 分钟的预计需求按卸货点条件概率分摊。对同一仓库，将可接车辆集合相同的需求合并为一组。记组 $g$ 的可接车辆集合为 $S_{jg}$，组内预计需求量为 $q_{jg}$。空集合对应的需求不计收入，车 $v$ 可承接的组为 $\mathcal G_{vj}=\{g:v\in S_{jg}\}$。
+
+令 $X_{vj}=1$ 表示车 $v$ 选择仓库 $j$，$y_{vjg}$ 为该车预计承担的组内份额，仅对可接车辆定义。保留式~\eqref{eq:capacity} 的时间折算，建立逐车选仓模型：
+\begin{equation}
+\label{eq:group}
+\begin{aligned}
+\max\ &\sum_{v\in\mathcal V}\sum_{j\in\mathcal W_v}
+  \left(\bar r_j\sum_{g\in\mathcal G_{vj}}y_{vjg}
+       - c_r d_{i(v)j}X_{vj}\right)\\
+\mathrm{s.t.}\quad
+&\sum_{j\in\mathcal W_v}X_{vj}\le 1, \quad v\in\mathcal V,\\
+&\sum_{g\in\mathcal G_{vj}}y_{vjg}\le \kappa_{i(v)j}X_{vj}, \quad \forall v,j,\\
+&\sum_{v\in S_{jg}}y_{vjg}\le q_{jg},\quad \forall j,g,\\
+& X_{vj}\in\{0,1\},\quad y_{vjg}\ge 0.
+\end{aligned}
+\end{equation}
+第一项约束允许每车至多选择一仓，未选仓则原地等待。第二项约束将各组份额之和限制在该车的单车可接单量以内，未选仓的份额为零。第三项约束要求所有可接车辆共享该组需求上限。求解后仅执行车辆去向，订单到达后仍按整单分配。
+
+例如，某仓预计有短途 1 单、长途 2 单，三辆车各有时间承接 1 单。若三辆车均可送短途，只有一辆车能送长途，三车合计最多接短途 1 单和长途 1 单。按仓均运费 25 元，预计运费由 Baseline 的 75 元修正为 50 元，再增派一辆只能送短途的车也不会增加预计收入。

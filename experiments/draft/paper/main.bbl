@@ -1,0 +1,197 @@
+\begin{thebibliography}{22}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\else
+  \urlstyle{same}\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \DeclareUrlCommand\doi{\urlstyle{rm}}
+  \def\eprint#1#2{#2}
+\else
+  \def\doi#1{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+  \let\eprint\href
+\fi
+
+\bibitem[Pillac et~al.(2013)Pillac, Gendreau, Gu{\'e}ret, and
+  Medaglia]{pillac_2013_dvrp}
+PILLAC V, GENDREAU M, GU{\'E}RET C, et~al.
+\newblock A review of dynamic vehicle routing problems\allowbreak[J/OL].
+\newblock European Journal of Operational Research, 2013, 225\allowbreak (1):
+  1-11.
+\newblock DOI: \doi{10.1016/j.ejor.2012.08.015}.
+
+\bibitem[Psaraftis et~al.(2016)Psaraftis, Wen, and
+  Kontovas]{psaraftis_2016_dvrp}
+PSARAFTIS H~N, WEN M, KONTOVAS C~A.
+\newblock Dynamic vehicle routing problems: three decades and
+  counting\allowbreak[J/OL].
+\newblock Networks, 2016, 67\allowbreak (1): 3-31.
+\newblock DOI: \doi{10.1002/net.21628}.
+
+\bibitem[Ghiani et~al.(2009)Ghiani, Manni, Quaranta, and
+  Triki]{ghiani_2009_courier}
+GHIANI G, MANNI E, QUARANTA A, et~al.
+\newblock Anticipatory algorithms for same-day courier
+  dispatching\allowbreak[J/OL].
+\newblock Transportation Research Part E: Logistics and Transportation Review,
+  2009, 45\allowbreak (1): 96-106.
+\newblock DOI: \doi{10.1016/j.tre.2008.08.003}.
+
+\bibitem[Berbeglia et~al.(2007)Berbeglia, Cordeau, Gribkovskaia, and
+  Laporte]{berbeglia_2007_static_pdp}
+BERBEGLIA G, CORDEAU J~F, GRIBKOVSKAIA I, et~al.
+\newblock Static pickup and delivery problems: a classification scheme and
+  survey\allowbreak[J/OL].
+\newblock TOP, 2007, 15\allowbreak (1): 1-31.
+\newblock DOI: \doi{10.1007/s11750-007-0009-0}.
+
+\bibitem[Berbeglia et~al.(2010)Berbeglia, Cordeau, and
+  Laporte]{berbeglia_2010_dynamic_pdp}
+BERBEGLIA G, CORDEAU J~F, LAPORTE G.
+\newblock Dynamic pickup and delivery problems\allowbreak[J/OL].
+\newblock European Journal of Operational Research, 2010, 202\allowbreak (1):
+  8-15.
+\newblock DOI: \doi{10.1016/j.ejor.2009.04.024}.
+
+\bibitem[Jia et~al.(2009)Jia, Wang, and Wang]{jia_2009_rolling_pdp}
+JIA Y, WANG C, WANG L.
+\newblock A rolling horizon procedure for dynamic pickup and delivery problem
+  with time windows\allowbreak[C/OL]//\allowbreak
+2009 IEEE International Conference on Automation and Logistics.
+\newblock 2009: 2087-2091.
+\newblock DOI: \doi{10.1109/ICAL.2009.5262613}.
+
+\bibitem[Mitrovi{\'c}-Mini{\'c} et~al.(2004)Mitrovi{\'c}-Mini{\'c},
+  Krishnamurti, and Laporte]{mitrovic_2004_double_horizon}
+MITROVI{\'C}-MINI{\'C} S, KRISHNAMURTI R, LAPORTE G.
+\newblock Double-horizon based heuristics for the dynamic pickup and delivery
+  problem with time windows\allowbreak[J/OL].
+\newblock Transportation Research Part B: Methodological, 2004, 38\allowbreak
+  (8): 669-685.
+\newblock DOI: \doi{10.1016/j.trb.2003.09.001}.
+
+\bibitem[Alonso-Mora et~al.(2017)Alonso-Mora, Samaranayake, Wallar, Frazzoli,
+  and Rus]{alonso_mora_2017_rideshare}
+ALONSO-MORA J, SAMARANAYAKE S, WALLAR A, et~al.
+\newblock On-demand high-capacity ride-sharing via dynamic trip-vehicle
+  assignment\allowbreak[J/OL].
+\newblock Proceedings of the National Academy of Sciences, 2017, 114\allowbreak
+  (3): 462-467.
+\newblock DOI: \doi{10.1073/pnas.1611675114}.
+
+\bibitem[Alonso-Mora et~al.(2017)Alonso-Mora, Wallar, and
+  Rus]{alonso_mora_2017_predictive}
+ALONSO-MORA J, WALLAR A, RUS D.
+\newblock Predictive routing for autonomous mobility-on-demand systems with
+  ride-sharing\allowbreak[C/OL]//\allowbreak
+2017 IEEE/RSJ International Conference on Intelligent Robots and Systems
+  (IROS).
+\newblock 2017: 3583-3590.
+\newblock DOI: \doi{10.1109/IROS.2017.8206203}.
+
+\bibitem[Tavor et~al.(2023)Tavor and Raviv]{tavor_2023_robotaxi}
+TAVOR S, RAVIV T.
+\newblock Anticipatory rebalancing of {RoboTaxi} systems\allowbreak[J/OL].
+\newblock Transportation Research Part C: Emerging Technologies, 2023, 153:
+  104196.
+\newblock DOI: \doi{10.1016/j.trc.2023.104196}.
+
+\bibitem[Ye et~al.(2024)Ye, Pantuso, and Pisinger]{ye_2024_first_mile}
+YE J, PANTUSO G, PISINGER D.
+\newblock Order dispatching and vacant vehicles rebalancing for the first-mile
+  ride-sharing problem\allowbreak[J/OL].
+\newblock EURO Journal on Transportation and Logistics, 2024, 13: 100132.
+\newblock DOI: \doi{10.1016/j.ejtl.2024.100132}.
+
+\bibitem[Wallar et~al.(2018)Wallar, Van Der~Zee, Alonso-Mora, and
+  Rus]{wallar_2018_rebalancing}
+WALLAR A, VAN DER~ZEE M, ALONSO-MORA J, et~al.
+\newblock Vehicle rebalancing for mobility-on-demand systems with
+  ride-sharing\allowbreak[C/OL]//\allowbreak
+2018 IEEE/RSJ International Conference on Intelligent Robots and Systems
+  (IROS).
+\newblock 2018: 4539-4546.
+\newblock DOI: \doi{10.1109/IROS.2018.8593743}.
+
+\bibitem[Schneider et~al.(2014)Schneider, Stenger, and
+  Goeke]{schneider_2014_evrp}
+SCHNEIDER M, STENGER A, GOEKE D.
+\newblock The electric vehicle-routing problem with time windows and recharging
+  stations\allowbreak[J/OL].
+\newblock Transportation Science, 2014, 48\allowbreak (4): 500-520.
+\newblock DOI: \doi{10.1287/trsc.2013.0490}.
+
+\bibitem[Keskin et~al.(2016)Keskin and
+  {\c{C}}atay]{keskin_2016_partial_recharge}
+KESKIN M, {\c{C}}ATAY B.
+\newblock Partial recharge strategies for the electric vehicle routing problem
+  with time windows\allowbreak[J/OL].
+\newblock Transportation Research Part C: Emerging Technologies, 2016, 65:
+  111-127.
+\newblock DOI: \doi{10.1016/j.trc.2016.01.013}.
+
+\bibitem[Luke et~al.(2021)Luke, Salazar, Rajagopal, and
+  Pavone]{luke_2021_aev_siting}
+LUKE J, SALAZAR M, RAJAGOPAL R, et~al.
+\newblock Joint optimization of autonomous electric vehicle fleet operations
+  and charging station siting\allowbreak[C/OL]//\allowbreak
+2021 IEEE International Intelligent Transportation Systems Conference (ITSC).
+\newblock 2021: 3340-3347.
+\newblock DOI: \doi{10.1109/ITSC48978.2021.9565089}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Jin, Han, Xue, Lu, and
+  Jiang]{zhang_2025_aev_fleet}
+ZHANG H, JIN D, HAN B, et~al.
+\newblock Joint optimization of fleet sizing, charging station planning, and
+  operation for autonomous electric vehicle fleets in urban transportation
+  networks\allowbreak[J/OL].
+\newblock Sustainable Energy, Grids and Networks, 2025, 44: 101946.
+\newblock DOI: \doi{10.1016/j.segan.2025.101946}.
+
+\bibitem[Jeong et~al.(2024)Jeong and Moon]{jeong_2024_airport}
+JEONG J, MOON I.
+\newblock Dynamic pickup and delivery problem for autonomous delivery robots in
+  an airport terminal\allowbreak[J/OL].
+\newblock Computers \& Industrial Engineering, 2024, 196: 110476.
+\newblock DOI: \doi{10.1016/j.cie.2024.110476}.
+
+\bibitem[Jamshidi et~al.(2021)Jamshidi, Correia, van Essen, and
+  N{\"o}kel]{jamshidi_charge}
+JAMSHIDI H, CORREIA G~H~A, VAN ESSEN J~T, et~al.
+\newblock Dynamic planning for simultaneous recharging and relocation of shared
+  electric taxies: a sequential {MILP} approach\allowbreak[J/OL].
+\newblock Transportation Research Part C: Emerging Technologies, 2021, 125:
+  102933.
+\newblock DOI: \doi{10.1016/j.trc.2020.102933}.
+
+\bibitem[Tan et~al.(2023)Tan, Yuan, Zhong, and Yang]{tan_energy}
+TAN H, YUAN Y, ZHONG S, et~al.
+\newblock Joint rebalancing and charging for shared electric micromobility
+  vehicles with energy-informed demand\allowbreak[C/OL]//\allowbreak
+Proceedings of the 32nd ACM International Conference on Information and
+  Knowledge Management.
+\newblock New York: ACM, 2023.
+\newblock DOI: \doi{10.1145/3583780.3614942}.
+
+\bibitem[Dong et~al.(2022)Dong, de~Koster, Roy, and Yu]{dong_fleet}
+DONG Y, DE~KOSTER R, ROY D, et~al.
+\newblock Dynamic vehicle allocation policies for shared autonomous electric
+  fleets\allowbreak[J/OL].
+\newblock Transportation Science, 2022, 56\allowbreak (5): 1238-1258.
+\newblock DOI: \doi{10.1287/trsc.2021.1115}.
+
+\bibitem[Yu et~al.(2023)Yu, Zhu, Mao, Hua, Li, Chen, and Xu]{yu_hybrid}
+YU X, ZHU Z, MAO H, et~al.
+\newblock Coordinating matching, rebalancing and charging of electric
+  ride-hailing fleet under hybrid requests\allowbreak[J/OL].
+\newblock Transportation Research Part D: Transport and Environment, 2023, 123:
+  103903.
+\newblock DOI: \doi{10.1016/j.trd.2023.103903}.
+
+\bibitem[{Geofabrik GmbH} et~al.(2026){Geofabrik GmbH} and {OpenStreetMap
+  contributors}]{geofabrik_jiangsu_20260901}
+{Geofabrik GmbH}, {OpenStreetMap contributors}.
+\newblock OpenStreetMap data extract: jiangsu\allowbreak[EB/OL].
+\newblock \allowbreak(2026-09-01)\allowbreak[2026-11-27].
+\newblock \url{https://download.geofabrik.de/asia/china/jiangsu/index.html}.
+
+\end{thebibliography}

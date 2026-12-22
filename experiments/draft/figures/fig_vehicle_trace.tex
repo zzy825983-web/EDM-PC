@@ -1,0 +1,20 @@
+\begingroup
+\begin{tikzpicture}[x=1cm,y=1cm,text=black,
+  font=\sffamily\fontsize{8.1}{10.2}\selectfont,
+  point/.style={inner sep=1.4pt,align=center},
+  interval/.style={black,line width=.9pt,dash pattern=on 2.1pt off 1.7pt}]
+\draw[black,line width=.7pt] (.32,1.48)--(1.85,1.48) (4.65,1.48)--(6.34,1.48);
+\draw[interval] (1.85,1.48)--(4.65,1.48);
+\draw[interval] (6.34,1.48)--(7.28,1.48);
+\draw[black,densely dotted,line width=.65pt] (7.28,1.00)--(7.28,2.53);
+\draw[black,line width=.75pt] (7.28,1.36)--(7.28,1.60);
+\foreach \z in {.32,1.85,4.65,6.34,6.97}{\fill[black] (\z,1.48) circle(1.5pt);}
+\node[point,above] at (.51,1.63) {16:00\\主动回充};
+\node[point,below] at (1.85,1.30) {16:35\\到达充电站};
+\node[point,above,text=black] at (3.18,1.60) {充电 60 分钟};
+\node[point,below] at (4.52,1.30) {17:35\\恢复可用};
+\node[point,above] at (5.98,1.63) {18:12\\订单到达};
+\node[point,below] at (6.68,1.30) {18:25\\到仓取货};
+\node[point,above,anchor=south east] at (7.90,2.54) {18:32 取货截止};
+\end{tikzpicture}
+\endgroup

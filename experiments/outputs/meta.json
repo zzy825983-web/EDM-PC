@@ -1,0 +1,30 @@
+{
+ "python": "3.14.0",
+ "numpy": "2.4.2",
+ "pulp": "3.3.0",
+ "cbc_sha256": "fb4642eca630f6263c365975aca7e87917cbe82ed7e6ccb79804e2f1f812419c",
+ "delivery_sha256_before_module_renumbering": "8226a8ff98fc306dfb11328298c4f822835aa1a57dc3c86d641083208a885dfb",
+ "inputs": {
+  "run.py": "404f302bbf9859b3747dceddb22d3374df49af8b000e7e06c439d9f0d658cb99",
+  "source\\delivery.py": "916dd43dffbd5dedda56de977d1ba839bdc3294773febda1af65785644b912ca",
+  "source\\experiment_repetitions.py": "04e054f418ef0d90a0260d58cffbe052dd023991f051cbf728d5359356e3a95f",
+  "source\\geo_scene.py": "869a54235e9a60cec4f1c1febdfc441277ec952414a7c248ddc45ee24760d57c",
+  "source\\previous_verification.json": "624a88ca703195a93d780a4fdb627278a7490850b5a01e6f909ff30adf26f5f6",
+  "source\\reference_experiment.py": "df7355bbf08ee231ea4ee70effa16c254306fa95effc3a8fc1582b67501799e1",
+  "source\\run_geo_spatial_validation.py": "848b2c2e835e2f232a59815333f4ca6b1ee607582364898899a964b898c86f62",
+  "source\\scenarios.json": "81c57b7efe9e9580a38b11d93bde048ec6594a520f99061f2f4d11c3cb64f661",
+  "source\\simulation.py": "201762f88e269e2b63b1430dd0a18869ce7323f49a94312061ddab57d3456125",
+  "source\\strategies.py": "5e6787af0bf51a823b0a269218916181b68d075a81dac77a93769bddefb0eceb"
+ },
+ "variants": {
+  "base": "ABCDE",
+  "P10": "ABCE",
+  "P30": "ABCE",
+  "cost12": "ABCE",
+  "lambda5": "CE",
+  "lambda10": "CE",
+  "uniform": "CE",
+  "reverse": "CE"
+ },
+ "scope": "D arrival time, E feasible matching and proactive charging; seeds 40-59; same orders per setting"
+}
